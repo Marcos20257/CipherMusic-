@@ -1,0 +1,68 @@
+<main>
+  <nav class="sidebar">
+    <a class="active">Início</a>
+    <a>Explorar</a>
+    <a>Biblioteca</a>
+    <a>Premium</a>
+  </nav>
+
+  <div class="content">
+<main>
+  <nav class="sidebar">
+    <a class="active" onclick="showPage('home')">Início</a>
+    <a onclick="showPage('explorar')">Explorar</a>
+    <a onclick="showPage('biblioteca')">Biblioteca</a>
+    <a onclick="showPage('premium')">Premium</a>
+  </nav>
+
+  <div class="content">
+    <!-- Página INÍCIO -->
+    <div id="home" class="page">
+      <!-- (A tua lista de músicas já está aqui, deixa como está) -->
+    </div>
+
+    <!-- Página EXPLORAR -->
+    <div id="explorar" class="page" style="display:none;">
+      <h2>🌍 Explorar</h2>
+      <p class="section-text">Descobre músicas por estilo, vibe e cultura.</p>
+      <div class="categories">
+        <button onclick="filterCategory('romanticas')" class="btn">Românticas</button>
+        <button onclick="filterCategory('rap')" class="btn">Rap</button>
+        <button onclick="filterCategory('kizomba')" class="btn">Kizomba</button>
+        <button onclick="filterCategory('gospel')" class="btn">Gospel</button>
+        <button onclick="filterCategory('internacionais')" class="btn">Internacionais</button>
+      </div>
+      <p style="margin-top:15px;color:var(--muted);">*Em breve recomendação inteligente baseada no gosto do usuário.</p>
+    </div>
+
+    <!-- Página BIBLIOTECA -->
+    <div id="biblioteca" class="page" style="display:none;">
+      <h2>📂 Biblioteca</h2>
+      <p class="section-text">Suas músicas guardadas e playlists personalizadas.</p>
+      <div id="favList" style="margin-top:20px;color:var(--muted);">
+        Nada salvo ainda ⭐
+      </div>
+    </div>
+
+    <!-- Página PREMIUM -->
+    <div id="premium" class="page" style="display:none;">
+      <h2>💎 CipherMusic Premium</h2>
+      <p class="section-text" style="max-width:500px;">
+        Aqui não estamos a vender “música”. Estamos a oferecer **experiência**,
+        **status** e **exclusividade**. Premium é para quem quer se sentir
+        dono da própria vibe.
+      </p>
+
+      <ul style="margin-top:20px;line-height:28px;">
+        <li>✅ Downloads ilimitados</li>
+        <li>✅ Playlists privadas</li>
+        <li>✅ Qualidade máxima de áudio</li>
+        <li>✅ Skins VIP do player</li>
+      </ul>
+
+      <button class="btn" style="margin-top:25px;">Quero Ser Premium</button>
+    </div>
+  </div>
+</main>
+    </div>
+  </div>

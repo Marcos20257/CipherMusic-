@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CipherMusic — V3 Premium</title>
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos principais -->
+  <style>
+    :root {
+      --bg: #05010c;
+      --glass: rgba(255, 255, 255, 0.08);
+      --accent1: #7b61ff;
+      --accent2: #00b3ff;
+      --text: #fff;
+      --muted: #b5b8c3;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #0a051a, #05010c 70%);
+      color: var(--text);
+      height: 100vh;
+      display: block;
+    }
+
+    /* ================= Sidebar ================= */
+    .sidebar {
+      width: 230px;
+      background: rgba(255, 255, 255, 0.04);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 30px 20px;
+      height: 100vh;
+      position: fixed;
+    }
+
+    .sidebar a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      transition: 0.2s;
+      margin-bottom: 6px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #fff;
+    }
+
+    /* ================= Header ================= */
+    header {
+      position: fixed;
+      left: 230px;
+      right: 0;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      z-index: 5;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--accent2);
+    }
+
+    .search input {
+      background: var(--glass);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 15px;
+      width: 300px;
+      color: var(--text);
+      outline: none;
+    }
+
+    /* ================= Main ================= */
+    main {
+      margin-left: 230px;
+      padding: 100px 40px 150px;
+      height: calc(100vh - 150px);
+      overflow-y: auto;
+    }
+
+    .section h2 {
+      margin-bottom: 20px;
+      color: var(--accent2);
+    }
+
+    /* ================= Tracks ================= */
+    .track {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 12px 15px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .track-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .track-info img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      border: none;
+      padding: 8px 14px;
+      color: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* ================= Player ================= */
+    .player {
+      position: fixed;
+      bottom: 0;
+      left: 230px;
+      right: 0;
+      height: 100px;
+      background: rgba(10, 10, 20, 0.9);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+    }
+
+    .player-info {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .player-info img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+    }
+
+    .controls button {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+      margin: 0 6px;
+    }
+
+    .progress-bar {
+      width: 350px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= Sidebar ================= -->
+  <nav class="sidebar">
+    <a class="active" href="index.html">Início</a>
+    <a href="explorar.html">Explorar</a>
+    <a href="biblioteca.html">A Tua Biblioteca</a>
+    <a href="albuns.html">Álbuns</a>
+    <a href="artistas.html">Artistas</a>
+    <a href="transferidos.html">Transferidos</a>
+    <a href="criarsplaylist.html">Criar Playlist</a>
+    <a href="premium.html">Premium</a>
+    <hr>
+    <a href="auth/register.html">Registar-se</a>
+    <a href="auth/login.html">Iniciar Sessão</a>
+  </nav>
+
+  <!-- ================= Header ================= -->
+  <header>
+    <div class="logo">CipherMusic</div>
+    <div class="search">
+      <input id="search" type="text" placeholder="Pesquisar...">
+    </div>
+  </header>
+
+  <!-- ================= Main ================= -->
+  <main>
+    <div class="section">
+      <h2>🎧 Tocar Agora</h2>
+
+      <!-- Música 1 -->
+      <div class="track">
+        <audio src="Musicas/Raça Negra - Cheia de Manias (Deezer Sessions)_1761896614499.mp3"></audio>
+        <div class="track-info">
+          <img src="imagem/raça negra.jpeg" alt="Capa do álbum">
+          <div>
+            <h4>Cheia de Manias</h4>
+            <p>Raça Negra</p>
+          </div>
+        </div>
+        <button class="btn" onclick="playTrack(this)">▶</button>
+      </div>
+
+      <!-- Música 2 -->
+      <div class="track">
+        <audio src="Musicas/Raça Negra - É Tarde Demais_1761896642724.mp3"></audio>
+        <div class="track-info">
+          <img src="imagem/raça negra (2).jpeg" alt="Capa do álbum">
+          <div>
+            <h4>É Tarde Demais</h4>
+            <p>Raça Negra</p>
+          </div>
+        </div>
+        <button class="btn" onclick="playTrack(this)">▶</button>
+      </div>
+
+      <!-- Música 3 -->
+      <div class="track">
+        <audio src="Musicas/The Temptations - My Girl_1761680791485.mp3"></audio>
+        <div class="track-info">
+          <img src="imagem/my girl.jpeg" alt="Capa do álbum">
+          <div>
+            <h4>My Girl</h4>
+            <p>The Temptations</p>
+          </div>
+        </div>
+        <button class="btn" onclick="playTrack(this)">▶</button>
+      </div>
+
+      <!-- Música 4 -->
+      <div class="track">
+        <audio src="Musicas/The Manhattans - Kiss and say goodbye  Subtitulos en español e ingles_1761680837077.mp3"></audio>
+        <div class="track-info">
+          <img src="imagem/kiss.jpeg" alt="Capa do álbum">
+          <div>
+            <h4>Kiss and Say Goodbye</h4>
+            <p>The Manhattans</p>
+          </div>
+        </div>
+        <button class="btn" onclick="playTrack(this)">▶</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= Player ================= -->
+  <div class="player">
+    <div class="player-info">
+      <img id="currentCover" src="imagem/my girl.jpeg" alt="Capa da música">
+      <div>
+        <h4 id="currentTitle">Selecione uma música</h4>
+        <p id="currentArtist">–</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prev()">⏮️</button>
+      <button id="playPause" onclick="togglePlay()">▶️</button>
+      <button onclick="next()">⏭️</button>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+
+  <audio id="audio"></audio>
+
+  <!-- ================= Scripts ================= -->
+  <script>
+    const audio = document.getElementById("audio");
+    const progress = document.getElementById("progress");
+    const playBtn = document.getElementById("playPause");
+    const tracks = document.querySelectorAll(".track");
+    let currentIndex = 0;
+
+    // Tocar música
+    function playTrack(btn) {
+      const track = btn.closest(".track");
+      currentIndex = [...tracks].indexOf(track);
+
+      audio.src = track.querySelector("audio").src;
+      document.getElementById("currentTitle").innerText = track.querySelector("h4").innerText;
+      document.getElementById("currentArtist").innerText = track.querySelector("p").innerText;
+      document.getElementById("currentCover").src = track.querySelector("img").src;
+
+      audio.play();
+      playBtn.innerText = "⏸";
+    }
+
+    // Pausar / Reproduzir
+    function togglePlay() {
+      if (audio.paused) {
+        audio.play();
+        playBtn.innerText = "⏸";
+      } else {
+        audio.pause();
+        playBtn.innerText = "▶️";
+      }
+    }
+
+    // Música anterior / próxima
+    function prev() {
+      currentIndex = (currentIndex - 1 + tracks.length) % tracks.length;
+      tracks[currentIndex].querySelector(".btn").click();
+    }
+
+    function next() {
+      currentIndex = (currentIndex + 1) % tracks.length;
+      tracks[currentIndex].querySelector(".btn").click();
+    }
+
+    // Atualizar barra de progresso
+    audio.addEventListener("timeupdate", () => {
+      progress.style.width = (audio.currentTime / audio.duration * 100) + "%";
+    });
+
+    // Filtro de pesquisa
+    document.getElementById("search").addEventListener("input", function () {
+      const q = this.value.toLowerCase();
+      tracks.forEach(t => {
+        const name = t.querySelector("h4").innerText.toLowerCase();
+        const artist = t.querySelector("p").innerText.toLowerCase();
+        t.style.display = (name.includes(q) || artist.includes(q)) ? "flex" : "none";
+      });
+    });
+  </script>
+
+</body>
+</html>
